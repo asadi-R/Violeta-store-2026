@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,138 +6,178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VIOLÉTA | زیبایی با امضای خاص تو</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-*{box-sizing:border-box}
-body{margin:0;background:#100d0f;color:#f8f1ed;font-family:Vazirmatn,Tahoma,sans-serif}
-header{background:#1b1418;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid #594044}
-.logo{font-size:27px;color:#d9b779;font-weight:800;letter-spacing:2px}
-nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:14px}
-button{font-family:inherit;cursor:pointer}
-.cart-btn,.gold-btn{background:#c5a46b;color:#1b1418;border:0;padding:11px 18px;border-radius:5px;font-weight:bold}
-.hero{min-height:420px;padding:65px 8%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(15,10,12,.15),#160e12 80%),url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400') center/cover}
-.hero div{max-width:470px}
-.hero h1{font-size:42px;color:#e0bd82;margin:0 0 15px}
-.hero p{line-height:2;color:#eee}
-section{padding:45px 6%}
-.heading{text-align:center;color:#d9b779;font-size:25px;margin-bottom:30px}
-.categories,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.category{height:190px;border-radius:9px;overflow:hidden;position:relative}
-.category img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
-.category span{position:absolute;bottom:18px;right:18px;font-size:21px;font-weight:bold}
-.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
-.tools input{padding:12px;border:1px solid #76565c;background:#21181d;color:white;border-radius:5px;min-width:220px}
-.tools button{padding:10px 16px;background:#302127;color:#e5c58c;border:1px solid #76565c;border-radius:5px}
-.product{background:#21191d;border:1px solid #38282d;border-radius:8px;overflow:hidden;text-align:center;padding-bottom:18px}
-.product img{width:100%;height:210px;object-fit:cover}
-.product h3{font-size:16px;margin:12px 5px}
-.price{color:#d9b779;font-weight:bold;margin:10px}
-.product button{background:#c5a46b;border:0;padding:9px 20px;border-radius:4px}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;background:#21181d;color:#e1c28b;padding:25px 5%}
-.services div{font-size:14px}
-.brands{text-align:center;color:#d9b779;font-size:20px;line-height:3}
-footer{text-align:center;padding:30px;color:#b9a9a9;background:#0b090a;font-size:13px}
-#cartPanel{display:none;position:fixed;z-index:10;left:12px;top:75px;width:min(350px,92%);background:#24191e;border:1px solid #9b7950;border-radius:9px;padding:20px;max-height:75vh;overflow:auto}
-#cartPanel h3{color:#e0bd82}
-.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #574047;padding:10px 0;gap:8px}
-.cart-item button{background:#6d333d;color:white;border:0;border-radius:4px;padding:5px 9px}
-@media(max-width:650px){
-header{padding:12px 4%;flex-wrap:wrap;gap:10px}
-nav{order:3;width:100%;text-align:center}
-nav a{margin:0 5px;font-size:12px}
-.logo{font-size:22px}
-.hero{min-height:350px;padding:40px 7%;background-position:center}
-.hero h1{font-size:32px}
-.categories,.products{grid-template-columns:repeat(2,1fr);gap:10px}
-.product img{height:155px}
-.services{grid-template-columns:repeat(2,1fr);gap:20px}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --black:#100d10;
+  --panel:#1b151b;
+  --wine:#641d3c;
+  --gold:#d8b77a;
+  --cream:#f5eee6;
+  --muted:#b8aab0;
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--cream);font-family:'Vazirmatn',sans-serif}
+button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#100d10f2;border-bottom:1px solid #ffffff18}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#e6d9d8}
+.navlinks a:hover{color:var(--gold)}
+.cartbtn,.goldbtn{border:0;background:var(--gold);color:#21151a;padding:11px 19px;border-radius:3px;font-weight:700;cursor:pointer}
+.hero{max-width:1200px;margin:25px auto 55px;padding:0 20px}
+.hero-inner{min-height:430px;display:grid;grid-template-columns:1.1fr .9fr;background:linear-gradient(110deg,#28131e,#120d12);overflow:hidden;border:1px solid #d8b77a35}
+.hero-copy{padding:65px 55px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.5;margin:15px 0}
+.hero p{color:#d1c2c7;line-height:2;font-size:15px;max-width:440px}
+.hero-img{min-height:350px;background:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=1100') center/cover}
+.section{max-width:1200px;margin:65px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+.section h2{font-size:25px;margin:0;color:var(--cream)}
+.section-head p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{height:210px;position:relative;overflow:hidden;border:1px solid #ffffff20}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.06)}
+.category span{position:absolute;bottom:0;right:0;left:0;padding:30px 20px 18px;background:linear-gradient(transparent,#100d10eF);font-size:20px;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.search{flex:1;min-width:190px;background:#211a20;border:1px solid #ffffff25;padding:13px 15px;color:white;outline:none}
+.filter{background:#211a20;color:var(--cream);border:1px solid #ffffff25;padding:11px 17px;cursor:pointer}
+.filter.active{background:var(--wine);border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:var(--panel);border:1px solid #ffffff12;overflow:hidden;transition:.25s}
+.product:hover{transform:translateY(-5px);border-color:#d8b77a70}
+.product-img{height:235px;position:relative;background:#251d23}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.discount{position:absolute;top:12px;right:12px;background:var(--wine);padding:5px 10px;font-size:11px}
+.product-info{padding:16px}
+.product-info h3{font-size:14px;margin:0 0 12px;font-weight:500}
+.price{color:var(--gold);font-size:16px;font-weight:700}
+.old{color:#8d8087;text-decoration:line-through;font-size:11px;margin-right:7px}
+.add{width:100%;margin-top:14px;padding:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.add:hover{background:var(--gold);color:#1a1116}
+.banner{max-width:1160px;margin:70px auto;padding:55px 35px;text-align:center;background:linear-gradient(100deg,#42172b,#1a1018);border:1px solid #d8b77a55}
+.banner h2{color:var(--gold);font-size:28px}
+.banner p{color:#e0d0d4}
+footer{border-top:1px solid #ffffff20;padding:35px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:2.2}
+footer strong{color:var(--gold);font-family:Georgia,serif;letter-spacing:3px;font-size:20px}
+.cart-overlay{display:none;position:fixed;inset:0;background:#000b;z-index:30}
+.cart-overlay.show{display:block}
+.cart-panel{position:absolute;left:0;top:0;bottom:0;width:min(420px,92vw);background:#1b151b;padding:25px;overflow:auto}
+.cart-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff25;padding-bottom:15px}
+.close{background:none;color:white;border:0;font-size:25px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #ffffff18;font-size:13px}
+.cart-item button{background:none;color:#e7a1ae;border:0;cursor:pointer}
+.total{color:var(--gold);font-weight:bold;font-size:18px;margin:25px 0}
+.empty{color:var(--muted);padding:30px 0}
+@media(max-width:850px){
+ .navlinks{display:none}
+ .hero-inner{grid-template-columns:1fr}
+ .hero-copy{padding:40px 25px}
+ .hero-img{min-height:260px;grid-row:1}
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product-img{height:190px}
+ .categories{grid-template-columns:1fr}
+ .category{height:190px}
+}
+@media(max-width:400px){.product-img{height:155px}.logo{font-size:24px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">VIOLÉTA</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#categories">دسته‌بندی</a>
-<a href="#products">محصولات</a>
-</nav>
-<button class="cart-btn" onclick="toggleCart()">سبد خرید 🛍️ <span id="count">۰</span></button>
+ <div class="nav">
+  <div class="logo">VIOLÉTA</div>
+  <nav class="navlinks">
+   <a href="#home">خانه</a>
+   <a href="#categories">دسته‌بندی‌ها</a>
+   <a href="#products">محصولات</a>
+   <a href="#about">درباره ما</a>
+  </nav>
+  <button class="cartbtn" onclick="openCart()">سبد خرید (<span id="count">0</span>)</button>
+ </div>
 </header>
 
-<div id="home" class="hero">
-<div>
-<h1>زیبایی با امضای خاص تو</h1>
-<p>دنیایی از عطرهای خاص و محصولات زیبایی را در ویولتا کشف کن.</p>
-<a href="#products"><button class="gold-btn">مشاهده محصولات</button></a>
-</div>
-</div>
-
-<section id="categories">
-<h2 class="heading">دنیای زیبایی ویولتا</h2>
-<div class="categories">
-<div class="category"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"><span>عطر و ادکلن</span></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600"><span>آرایش صورت</span></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600"><span>مراقبت و زیبایی</span></div>
-</div>
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <span class="eyebrow">THE ART OF BEAUTY</span>
+   <h1>زیبایی با امضای خاص تو</h1>
+   <p>دنیایی از عطرهای خاص و محصولات زیبایی منتخب؛ برای لحظه‌هایی که می‌خواهی متفاوت باشی.</p>
+   <div><a class="goldbtn" href="#products">مشاهده محصولات</a></div>
+  </div>
+  <div class="hero-img"></div>
+ </div>
 </section>
 
-<section id="products">
-<h2 class="heading">منتخب ویولتا</h2>
-<div class="tools">
-<input id="search" placeholder="جست‌وجوی محصول..." oninput="render()">
-<button onclick="filter('همه')">همه</button>
-<button onclick="filter('عطر')">عطر</button>
-<button onclick="filter('آرایشی')">آرایشی</button>
-</div>
-<div class="products" id="productList"></div>
+<section class="section" id="categories">
+ <div class="section-head">
+  <div><h2>دنیای ویولتا</h2><p>انتخابی برای سلیقه خاص تو</p></div>
+ </div>
+ <div class="categories">
+  <a class="category" href="#products" onclick="setFilter('perfume')">
+   <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700" alt="عطر">
+   <span>عطر و ادکلن</span>
+  </a>
+  <a class="category" href="#products" onclick="setFilter('makeup')">
+   <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700" alt="آرایشی">
+   <span>آرایشی</span>
+  </a>
+  <a class="category" href="#products" onclick="setFilter('skincare')">
+   <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="مراقبت پوست">
+   <span>مراقبت پوست</span>
+  </a>
+ </div>
 </section>
 
-<div class="services">
-<div>✦ ضمانت اصالت کالا</div>
-<div>✦ ارسال سریع</div>
-<div>✦ پشتیبانی مشتریان</div>
-<div>✦ تجربه خرید آسان</div>
-</div>
-
-<section class="brands">
-<h2 class="heading">زیبایی، انتخاب توست</h2>
-CHANEL　 DIOR　 YSL　 GUCCI　 LANCÔME
+<section class="section" id="products">
+ <div class="section-head">
+  <div><h2>منتخب ویولتا</h2><p>محصولاتی برای درخشش هر روز تو</p></div>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="جست‌وجوی محصول..." oninput="renderProducts()">
+  <button class="filter active" data-filter="all" onclick="setFilter('all')">همه</button>
+  <button class="filter" data-filter="perfume" onclick="setFilter('perfume')">عطر</button>
+  <button class="filter" data-filter="makeup" onclick="setFilter('makeup')">آرایشی</button>
+  <button class="filter" data-filter="skincare" onclick="setFilter('skincare')">مراقبت پوست</button>
+ </div>
+ <div class="products" id="productsGrid"></div>
 </section>
+
+<section class="banner" id="about">
+ <span class="eyebrow">A TOUCH OF ELEGANCE</span>
+ <h2>زیبایی، جزئیات کوچک تفاوت‌هاست</h2>
+ <p>VIOLÉTA؛ انتخابی خاص برای تو</p>
+ <a href="#products" class="goldbtn">کشف محصولات</a>
+</section>
+</main>
 
 <footer>
-<div class="logo">VIOLÉTA</div>
-<p>زیبایی با امضای خاص تو.</p>
-<p>© تمامی حقوق برای فروشگاه ویولتا محفوظ است.</p>
+ <strong>VIOLÉTA</strong>
+ <div>زیبایی با امضای خاص تو.</div>
+ <div>فروشگاه اینترنتی عطر و محصولات زیبایی</div>
+ <div>© تمام حقوق برای ویولتا محفوظ است.</div>
 </footer>
 
-<div id="cartPanel">
-<button onclick="toggleCart()" style="float:left;background:none;color:white;border:0;font-size:20px">✕</button>
-<h3>سبد خرید من</h3>
-<div id="cartItems"></div>
-<p id="total"></p>
-<p style="font-size:12px;color:#d8bd91">نسخه آزمایشی؛ پرداخت آنلاین هنوز فعال نیست.</p>
+<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+ <div class="cart-panel">
+  <div class="cart-top">
+   <strong>سبد خرید شما</strong>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total" id="total"></div>
+  <button class="goldbtn" style="width:100%" onclick="alert('برای ثبت سفارش، لطفاً از طریق راه ارتباطی فروشگاه اقدام کنید.')">ادامه سفارش</button>
+ </div>
 </div>
 
 <script>
-const products=[
-{name:'عطر زنانه لوکس',cat:'عطر',price:2850000,img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500'},
-{name:'عطر خاص و شیک',cat:'عطر',price:3200000,img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500'},
-{name:'عطر کلاسیک',cat:'عطر',price:2450000,img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500'},
-{name:'رژ لب مخملی',cat:'آرایشی',price:650000,img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500'},
-{name:'پالت آرایشی',cat:'آرایشی',price:1250000,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500'},
-{name:'ست زیبایی',cat:'آرایشی',price:980000,img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500'}
-];
-let selected='همه',cart=[];
-const money=n=>n.toLocaleString('fa-IR')+' تومان';
-function render(){
-let q=document.getElementById('search').value.trim();
-document.getElementById('productList').innerHTML=products.filter(p=>(selected==='همه'||p.cat===selected)&&p.name.includes(q)).map((p,i)=>`
-<div class="product">
-<img src="${p.img}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">${money(p.price)}</div>
-<button onclick="add(${products.indexOf(p)})">افزودن به سبد</button>
-</div>`).join('')||'<p>محصولی پیدا نشد.</p>';
-}
-function filter(cat){selected=cat;render()}
-function add(
+const products = [
+ {id:1,name:'عطر زنانه گود گرل',cat:'perfume',price:4850000,old:5500000,off:'۱۲٪',img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600'},
+ {id:2,name:'عطر لانکوم لاویه بل',cat:'perfume',price:5200000,old:5900000,off:'۱۲٪',img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600'},
+ {id:3,name:'عطر شنل چنس',cat:'perfume',price:6100000,old:0,off:'',img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600'},
+ {id:4,name:'عطر مردانه ساواج',cat:'perfume',price:5700000,old:6300000,off:'۱۰٪',img:'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600'},
+ {id:5,name:'رژ لب مات مخملی',cat:'makeup',price:690000,old:850000,off:'۱۸٪',img:'https://images.unsplash.com/photo-1586495777744

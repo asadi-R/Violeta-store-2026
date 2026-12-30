@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIOLÉTA | زیبایی با امضای خاص تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#100d0f;color:#f8f1ed;font-family:Vazirmatn,Tahoma,sans-serif}
+header{background:#1b1418;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid #594044}
+.logo{font-size:27px;color:#d9b779;font-weight:800;letter-spacing:2px}
+nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:14px}
+button{font-family:inherit;cursor:pointer}
+.cart-btn,.gold-btn{background:#c5a46b;color:#1b1418;border:0;padding:11px 18px;border-radius:5px;font-weight:bold}
+.hero{min-height:420px;padding:65px 8%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(15,10,12,.15),#160e12 80%),url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400') center/cover}
+.hero div{max-width:470px}
+.hero h1{font-size:42px;color:#e0bd82;margin:0 0 15px}
+.hero p{line-height:2;color:#eee}
+section{padding:45px 6%}
+.heading{text-align:center;color:#d9b779;font-size:25px;margin-bottom:30px}
+.categories,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{height:190px;border-radius:9px;overflow:hidden;position:relative}
+.category img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
+.category span{position:absolute;bottom:18px;right:18px;font-size:21px;font-weight:bold}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.tools input{padding:12px;border:1px solid #76565c;background:#21181d;color:white;border-radius:5px;min-width:220px}
+.tools button{padding:10px 16px;background:#302127;color:#e5c58c;border:1px solid #76565c;border-radius:5px}
+.product{background:#21191d;border:1px solid #38282d;border-radius:8px;overflow:hidden;text-align:center;padding-bottom:18px}
+.product img{width:100%;height:210px;object-fit:cover}
+.product h3{font-size:16px;margin:12px 5px}
+.price{color:#d9b779;font-weight:bold;margin:10px}
+.product button{background:#c5a46b;border:0;padding:9px 20px;border-radius:4px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;background:#21181d;color:#e1c28b;padding:25px 5%}
+.services div{font-size:14px}
+.brands{text-align:center;color:#d9b779;font-size:20px;line-height:3}
+footer{text-align:center;padding:30px;color:#b9a9a9;background:#0b090a;font-size:13px}
+#cartPanel{display:none;position:fixed;z-index:10;left:12px;top:75px;width:min(350px,92%);background:#24191e;border:1px solid #9b7950;border-radius:9px;padding:20px;max-height:75vh;overflow:auto}
+#cartPanel h3{color:#e0bd82}
+.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #574047;padding:10px 0;gap:8px}
+.cart-item button{background:#6d333d;color:white;border:0;border-radius:4px;padding:5px 9px}
+@media(max-width:650px){
+header{padding:12px 4%;flex-wrap:wrap;gap:10px}
+nav{order:3;width:100%;text-align:center}
+nav a{margin:0 5px;font-size:12px}
+.logo{font-size:22px}
+.hero{min-height:350px;padding:40px 7%;background-position:center}
+.hero h1{font-size:32px}
+.categories,.products{grid-template-columns:repeat(2,1fr);gap:10px}
+.product img{height:155px}
+.services{grid-template-columns:repeat(2,1fr);gap:20px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VIOLÉTA</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#categories">دسته‌بندی</a>
+<a href="#products">محصولات</a>
+</nav>
+<button class="cart-btn" onclick="toggleCart()">سبد خرید 🛍️ <span id="count">۰</span></button>
+</header>
+
+<div id="home" class="hero">
+<div>
+<h1>زیبایی با امضای خاص تو</h1>
+<p>دنیایی از عطرهای خاص و محصولات زیبایی را در ویولتا کشف کن.</p>
+<a href="#products"><button class="gold-btn">مشاهده محصولات</button></a>
+</div>
+</div>
+
+<section id="categories">
+<h2 class="heading">دنیای زیبایی ویولتا</h2>
+<div class="categories">
+<div class="category"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"><span>عطر و ادکلن</span></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600"><span>آرایش صورت</span></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600"><span>مراقبت و زیبایی</span></div>
+</div>
+</section>
+
+<section id="products">
+<h2 class="heading">منتخب ویولتا</h2>
+<div class="tools">
+<input id="search" placeholder="جست‌وجوی محصول..." oninput="render()">
+<button onclick="filter('همه')">همه</button>
+<button onclick="filter('عطر')">عطر</button>
+<button onclick="filter('آرایشی')">آرایشی</button>
+</div>
+<div class="products" id="productList"></div>
+</section>
+
+<div class="services">
+<div>✦ ضمانت اصالت کالا</div>
+<div>✦ ارسال سریع</div>
+<div>✦ پشتیبانی مشتریان</div>
+<div>✦ تجربه خرید آسان</div>
+</div>
+
+<section class="brands">
+<h2 class="heading">زیبایی، انتخاب توست</h2>
+CHANEL　 DIOR　 YSL　 GUCCI　 LANCÔME
+</section>
+
+<footer>
+<div class="logo">VIOLÉTA</div>
+<p>زیبایی با امضای خاص تو.</p>
+<p>© تمامی حقوق برای فروشگاه ویولتا محفوظ است.</p>
+</footer>
+
+<div id="cartPanel">
+<button onclick="toggleCart()" style="float:left;background:none;color:white;border:0;font-size:20px">✕</button>
+<h3>سبد خرید من</h3>
+<div id="cartItems"></div>
+<p id="total"></p>
+<p style="font-size:12px;color:#d8bd91">نسخه آزمایشی؛ پرداخت آنلاین هنوز فعال نیست.</p>
+</div>
+
+<script>
+const products=[
+{name:'عطر زنانه لوکس',cat:'عطر',price:2850000,img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500'},
+{name:'عطر خاص و شیک',cat:'عطر',price:3200000,img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500'},
+{name:'عطر کلاسیک',cat:'عطر',price:2450000,img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500'},
+{name:'رژ لب مخملی',cat:'آرایشی',price:650000,img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500'},
+{name:'پالت آرایشی',cat:'آرایشی',price:1250000,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500'},
+{name:'ست زیبایی',cat:'آرایشی',price:980000,img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500'}
+];
+let selected='همه',cart=[];
+const money=n=>n.toLocaleString('fa-IR')+' تومان';
+function render(){
+let q=document.getElementById('search').value.trim();
+document.getElementById('productList').innerHTML=products.filter(p=>(selected==='همه'||p.cat===selected)&&p.name.includes(q)).map((p,i)=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">${money(p.price)}</div>
+<button onclick="add(${products.indexOf(p)})">افزودن به سبد</button>
+</div>`).join('')||'<p>محصولی پیدا نشد.</p>';
+}
+function filter(cat){selected=cat;render()}
+function add(
